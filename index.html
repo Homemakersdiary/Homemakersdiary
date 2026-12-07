@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Homemakers Diary</title>
 <meta name="apple-mobile-web-app-title" content="Homemakers Diary">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-v2-192.png">
-<link rel="apple-touch-icon" href="icon-v2-192.png">
+<link rel="icon" type="image/png" href="tulip-192.png">
+<link rel="apple-touch-icon" href="tulip-icon-192.png">
 <meta name="theme-color" content="#b8527a">
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&family=Nunito:wght@400;700&display=swap">
@@ -80,7 +80,7 @@ totSav:"Total accumulated savings",dep:"Add savings",wd:"Withdraw savings",addTo
 c_groc:"Groceries",c_bill:"Bills",c_school:"School",c_health:"Health",c_trans:"Transport",c_home:"Home",c_other:"Other",tIn:"Money received",tOut:"Expense",tSav:"Add savings",tWd:"Withdraw savings",soon:"Grocery lists, reminders and reports come in the next phase.",from:"from"}};
 var CATS=["groc","bill","school","health","trans","home","other"];
 var SYM={PKR:"Rs.",USD:"$",GBP:"£",EUR:"€",AED:"AED",SAR:"SAR",INR:"₹"};
-var S={lang:"ur",cur:"PKR",mode:"ask",tab:"home",m:"",tx:[],sv:[],todo:[],rem:[],perm:[],gl:{},sub:"todo",gsub:"perm",tv:"pend",et:null,er:null,gq:"",gm:"",carry:{},sheet:null,edit:null,delAsk:false,q:""};
+var S={lang:"en",cur:"PKR",mode:"ask",tab:"home",m:"",tx:[],sv:[],todo:[],rem:[],perm:[],gl:{},sub:"todo",gsub:"perm",tv:"pend",et:null,er:null,gq:"",gm:"",carry:{},sheet:null,edit:null,delAsk:false,q:""};
 try{var D=JSON.parse(localStorage.getItem("hmd1")||"null");if(D){for(var k in D)S[k]=D[k]}}catch(e){}
 function persist(){try{localStorage.setItem("hmd1",JSON.stringify({lang:S.lang,cur:S.cur,mode:S.mode,tx:S.tx,sv:S.sv,todo:S.todo,rem:S.rem,perm:S.perm,gl:S.gl,carry:S.carry}))}catch(e){}}
 function $(i){return document.getElementById(i)}
@@ -108,7 +108,7 @@ function dshort(d){return d.slice(8)+"/"+d.slice(5,7)}
 function render(){
  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="ur"?"rtl":"ltr";document.title=t("app");
  var v=S.tab==="home"?vHome():S.tab==="diary"?vDiary():S.tab==="sav"?vSav():vOrg();
- $("app").innerHTML='<header><h1>🌷 '+t("app")+'</h1><button class="ic" data-a="open" data-v="set">⚙️</button></header><p class="tag">'+t("tag")+'</p>'+v+nav()+vSheet();
+ $("app").innerHTML='<header><h1 style="display:flex;align-items:center;gap:8px"><img src="tulip-192.png" alt="" width="38" height="38"> '+t("app")+'</h1><button class="ic" data-a="open" data-v="set">⚙️</button></header><p class="tag">'+t("tag")+'</p>'+v+'<p class="sm" style="text-align:center">'+t("about")+'</p>'+nav()+vSheet();
 }
 function nav(){var a=[["home","🏠"],["diary","📖"],["sav","<svg width='26' height='26' viewBox='0 0 24 24' style='display:block;margin:0 auto'><circle cx='12' cy='4.6' r='3' fill='#ffe07a' stroke='#c58a1d' stroke-width='1'/><rect x='4' y='10' width='16' height='11' rx='2.5' fill='#f0b24b'/><rect x='3' y='8' width='18' height='4' rx='2' fill='#d9922a'/><rect x='8.5' y='9.2' width='7' height='1.6' rx='.8' fill='#6b430d'/></svg>"],["org","🗂️"]];
  return'<div class="nav">'+a.map(function(x){return'<button class="'+(S.tab===x[0]?"on":"")+'" data-a="tab" data-v="'+x[0]+'"><span>'+x[1]+"</span>"+t(x[0])+"</button>"}).join("")+"</div>"}
