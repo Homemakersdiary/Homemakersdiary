@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>From Homemakers Diary</title>
+<title>Homemakers Diary</title>
+<meta name="apple-mobile-web-app-title" content="Homemakers Diary">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-v2-192.png">
+<link rel="apple-touch-icon" href="icon-v2-192.png">
 <meta name="theme-color" content="#b8527a">
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&family=Nunito:wght@400;700&display=swap">
@@ -57,7 +58,7 @@ label{font-size:13px;color:var(--mut)}
 .done .t{text-decoration:line-through;color:var(--mut)}
 .x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:18px}
 .chk{width:22px;height:22px;flex:none;margin:0;accent-color:var(--pri)}
-.sm{font-size:12px;color:var(--mut)}
+.sm{font-size:12px;color:var(--mut)}.chips{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.chip{padding:4px 12px;border:1px solid var(--bd);border-radius:16px;background:var(--card);cursor:pointer;font-size:13px}.chip.on{background:var(--bl);border-color:var(--pri);color:var(--pri)}
 .empty{text-align:center;color:var(--mut);padding:12px 0}
 </style>
 </head>
@@ -71,7 +72,7 @@ save:"محفوظ کریں",cancel:"منسوخ",del:"حذف کریں",sure:"کی�
 set:"سیٹنگز",lang:"زبان",cur:"کرنسی",mode:"نئے مہینے میں بچی ہوئی رقم",mAsk:"ہر بار مجھ سے پوچھیں",mCarry:"ہمیشہ آگے لے جائیں",mFresh:"ہمیشہ صفر سے شروع",ask:"پچھلے مہینے کی بچی ہوئی رقم کا کیا کرنا ہے؟",carry:"آگے لے جائیں",fresh:"صفر سے شروع کریں",
 totSav:"کل جمع شدہ بچت",dep:"بچت جمع کریں",wd:"بچت نکالیں",addTodo:"نیا کام لکھیں…",add:"شامل کریں",noMore:"رقم بچت سے زیادہ ہے",bad:"تاریخ اور درست رقم لکھیں",pend:"باقی کام",
 c_groc:"راشن",c_bill:"بل",c_school:"اسکول",c_health:"صحت",c_trans:"سفر",c_home:"گھر",c_other:"دیگر",tIn:"رقم موصول",tOut:"خرچ",tSav:"بچت جمع",tWd:"بچت نکلوانا",soon:"گروسری، یاد دہانی اور رپورٹس اگلے مرحلے میں آئیں گی۔",from:"سے"},
-en:{app:"From Homemakers Diary",tag:"Your Home. Your Money. Your Life.",home:"Home",diary:"Diary",sav:"Savings",todo:"To-do",welcome:"Welcome 🌸",avail:"Available balance",rec:"Received",sp:"Spent",saved:"Saved",wdr:"Withdrawn",
+en:{app:"Homemakers Diary",tag:"Your Home. Your Money. Your Life.",home:"Home",diary:"Diary",sav:"Savings",todo:"To-do",welcome:"Welcome 🌸",avail:"Available balance",rec:"Received",sp:"Spent",saved:"Saved",wdr:"Withdrawn",
 addIn:"+ Money in",addOut:"+ Expense",addSav:"+ Save",date:"Date",det:"Details",src:"Source of income (e.g. surgery)",cat:"What did you spend on? (e.g. eggs)",desc:"Description",notes:"Notes (optional)",amt:"Amount",link:"From which income? (optional)",
 save:"Save",cancel:"Cancel",del:"Delete",sure:"Delete this for sure?",yes:"Yes",no:"No",open:"Starting balance",close:"Closing balance",tRec:"Total received",tSp:"Total spent",search:"Search…",empty:"Nothing yet.",
 set:"Settings",lang:"Language",cur:"Currency",mode:"Leftover money in a new month",mAsk:"Ask me each time",mCarry:"Always carry forward",mFresh:"Always start at zero",ask:"What would you like to do with your previous month’s remaining balance?",carry:"Carry forward",fresh:"Start fresh",
@@ -79,9 +80,9 @@ totSav:"Total accumulated savings",dep:"Add savings",wd:"Withdraw savings",addTo
 c_groc:"Groceries",c_bill:"Bills",c_school:"School",c_health:"Health",c_trans:"Transport",c_home:"Home",c_other:"Other",tIn:"Money received",tOut:"Expense",tSav:"Add savings",tWd:"Withdraw savings",soon:"Grocery lists, reminders and reports come in the next phase.",from:"from"}};
 var CATS=["groc","bill","school","health","trans","home","other"];
 var SYM={PKR:"Rs.",USD:"$",GBP:"£",EUR:"€",AED:"AED",SAR:"SAR",INR:"₹"};
-var S={lang:"ur",cur:"PKR",mode:"ask",tab:"home",m:"",tx:[],sv:[],todo:[],carry:{},sheet:null,edit:null,delAsk:false,q:""};
+var S={lang:"ur",cur:"PKR",mode:"ask",tab:"home",m:"",tx:[],sv:[],todo:[],rem:[],perm:[],gl:{},sub:"todo",gsub:"perm",tv:"pend",et:null,er:null,gq:"",gm:"",carry:{},sheet:null,edit:null,delAsk:false,q:""};
 try{var D=JSON.parse(localStorage.getItem("hmd1")||"null");if(D){for(var k in D)S[k]=D[k]}}catch(e){}
-function persist(){try{localStorage.setItem("hmd1",JSON.stringify({lang:S.lang,cur:S.cur,mode:S.mode,tx:S.tx,sv:S.sv,todo:S.todo,carry:S.carry}))}catch(e){}}
+function persist(){try{localStorage.setItem("hmd1",JSON.stringify({lang:S.lang,cur:S.cur,mode:S.mode,tx:S.tx,sv:S.sv,todo:S.todo,rem:S.rem,perm:S.perm,gl:S.gl,carry:S.carry}))}catch(e){}}
 function $(i){return document.getElementById(i)}
 function t(k){return L[S.lang][k]||k}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -106,10 +107,10 @@ function dshort(d){return d.slice(8)+"/"+d.slice(5,7)}
 
 function render(){
  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="ur"?"rtl":"ltr";document.title=t("app");
- var v=S.tab==="home"?vHome():S.tab==="diary"?vDiary():S.tab==="sav"?vSav():vTodo();
+ var v=S.tab==="home"?vHome():S.tab==="diary"?vDiary():S.tab==="sav"?vSav():vOrg();
  $("app").innerHTML='<header><h1>🌷 '+t("app")+'</h1><button class="ic" data-a="open" data-v="set">⚙️</button></header><p class="tag">'+t("tag")+'</p>'+v+nav()+vSheet();
 }
-function nav(){var a=[["home","🏠"],["diary","📖"],["sav","<svg width='26' height='26' viewBox='0 0 24 24' style='display:block;margin:0 auto'><circle cx='12' cy='4.6' r='3' fill='#ffe07a' stroke='#c58a1d' stroke-width='1'/><rect x='4' y='10' width='16' height='11' rx='2.5' fill='#f0b24b'/><rect x='3' y='8' width='18' height='4' rx='2' fill='#d9922a'/><rect x='8.5' y='9.2' width='7' height='1.6' rx='.8' fill='#6b430d'/></svg>"],["todo","✅"]];
+function nav(){var a=[["home","🏠"],["diary","📖"],["sav","<svg width='26' height='26' viewBox='0 0 24 24' style='display:block;margin:0 auto'><circle cx='12' cy='4.6' r='3' fill='#ffe07a' stroke='#c58a1d' stroke-width='1'/><rect x='4' y='10' width='16' height='11' rx='2.5' fill='#f0b24b'/><rect x='3' y='8' width='18' height='4' rx='2' fill='#d9922a'/><rect x='8.5' y='9.2' width='7' height='1.6' rx='.8' fill='#6b430d'/></svg>"],["org","🗂️"]];
  return'<div class="nav">'+a.map(function(x){return'<button class="'+(S.tab===x[0]?"on":"")+'" data-a="tab" data-v="'+x[0]+'"><span>'+x[1]+"</span>"+t(x[0])+"</button>"}).join("")+"</div>"}
 function mnav(){return'<div class="mn"><button data-a="mm" data-v="-1">‹</button><b>'+mlabel(S.m)+'</b><button data-a="mm" data-v="1">›</button></div>'}
 function banner(){if(eff(S.m)==="?"&&hasEarlier(S.m))return'<div class="ban">'+t("ask")+'<div class="btns" style="margin:8px 0 0"><button class="btn" data-a="carry" data-v="yes">'+t("carry")+'</button><button class="btn alt" data-a="carry" data-v="no">'+t("fresh")+"</button></div></div>";return""}
@@ -118,7 +119,7 @@ function vHome(){var r=sums(S.m),pend=S.todo.filter(function(x){return!x.d}).len
  '<div class="grid"><div>'+t("rec")+'<b class="in">'+fmt(r.rec)+'</b></div><div>'+t("sp")+'<b class="out">'+fmt(r.sp)+'</b></div><div>'+t("saved")+'<b>'+fmt(r.dep)+'</b></div></div>'+
  '<div class="btns"><button class="btn" data-a="open" data-v="in">'+t("addIn")+'</button><button class="btn alt" data-a="open" data-v="out">'+t("addOut")+'</button><button class="btn alt" data-a="open" data-v="sav">'+t("addSav")+'</button></div>'+
  '<div class="card"><div class="tot"><span>'+t("open")+'</span><b class="num">'+money(opening(S.m))+'</b></div><div class="tot"><span>'+t("wdr")+'</span><b class="num">'+fmt(r.wd)+'</b></div><div class="tot"><span>'+t("close")+'</span><b class="num">'+money(closing(S.m))+'</b></div></div>'+
- '<div class="card" data-a="tab" data-v="todo">✅ '+t("pend")+': <b>'+pend+'</b></div><p class="sm" style="text-align:center">'+t("soon")+"</p>"}
+ vLive()}
 function vTable(){var q=S.q.toLowerCase();
  var a=S.tx.filter(function(x){return ym(x.date)===S.m&&(!q||(cname(x)+" "+x.desc).toLowerCase().indexOf(q)>-1)}).sort(function(x,y){return x.date<y.date?-1:x.date>y.date?1:x.id-y.id});
  if(!a.length)return'<div class="empty">'+t("empty")+"</div>";
@@ -126,7 +127,7 @@ function vTable(){var q=S.q.toLowerCase();
   return'<tr data-a="edit" data-v="'+x.id+'" data-w="tx"><td class="num">'+dshort(x.date)+'</td><td class="num in">'+(x.k==="in"?fmt(x.amt):"-")+'</td><td class="num out">'+(x.k==="out"?fmt(x.amt):"-")+"</td><td>"+esc(cname(x))+(x.desc?" · "+esc(x.desc):"")+"</td></tr>"}).join("")+"</table></div>"}
 function vDiary(){var r=sums(S.m);
  return mnav()+banner()+'<div class="btns"><button class="btn" data-a="open" data-v="in">'+t("addIn")+'</button><button class="btn alt" data-a="open" data-v="out">'+t("addOut")+'</button></div><input id="q" placeholder="'+t("search")+'" value="'+esc(S.q)+'"><div class="card" id="tbl">'+vTable()+'</div>'+
- '<div class="card"><div class="tot"><span>'+t("tRec")+'</span><b class="num in">'+money(r.rec)+'</b></div><div class="tot"><span>'+t("tSp")+'</span><b class="num out">'+money(r.sp)+'</b></div><div class="tot"><span>'+t("avail")+'</span><b class="num">'+money(closing(S.m))+"</b></div></div>"}
+ '<div class="card"><div class="tot"><span>'+t("tRec")+'</span><b class="num in">'+money(r.rec)+'</b></div><div class="tot"><span>'+t("tSp")+'</span><b class="num out">'+money(r.sp)+'</b></div><div class="tot"><span>'+t("avail")+'</span><b class="num">'+money(closing(S.m))+"</b></div></div>"+vRpt()}
 function vSav(){var r=sums(S.m);
  var a=S.sv.slice().sort(function(x,y){return x.date<y.date?1:x.date>y.date?-1:y.id-x.id});
  var l=a.map(function(x){return'<div class="item" data-a="edit" data-v="'+x.id+'" data-w="sv" style="cursor:pointer"><span class="t">'+esc(x.desc||(x.k==="dep"?t("tSav"):t("tWd")))+'<div class="sm">'+x.date+(x.link?" · "+t("from")+" "+esc(linkTxt(x.link)):"")+'</div></span><b class="num '+(x.k==="dep"?"in":"out")+'">'+(x.k==="dep"?"+":"−")+fmt(x.amt)+"</b></div>"}).join("");
@@ -136,7 +137,7 @@ function linkTxt(id){var x=S.tx.filter(function(y){return String(y.id)===String(
 function vTodo(){var l=S.todo.map(function(x){return'<div class="item'+(x.d?" done":"")+'"><input type="checkbox" class="chk" data-a="tog" data-v="'+x.id+'"'+(x.d?" checked":"")+'><span class="t">'+esc(x.t)+'</span><button class="x" data-a="deltodo" data-v="'+x.id+'">✕</button></div>'}).join("");
  return'<div class="card"><input id="ti" placeholder="'+t("addTodo")+'"><button class="btn" style="width:100%" data-a="addtodo">'+t("add")+'</button></div><div class="card">'+(l||'<div class="empty">'+t("empty")+"</div>")+"</div>"}
 function vSheet(){var ty=S.sheet;if(!ty)return"";
- if(ty==="set")return'<div class="ov" data-a="close"><div class="sh"><b>'+t("set")+'</b><br><label>'+t("lang")+'</label><select id="s_l"><option value="ur"'+(S.lang==="ur"?" selected":"")+'>اردو</option><option value="en"'+(S.lang==="en"?" selected":"")+'>English</option></select><label>'+t("cur")+'</label><select id="s_c">'+Object.keys(SYM).map(function(c){return'<option'+(S.cur===c?" selected":"")+">"+c+"</option>"}).join("")+'</select><label>'+t("mode")+'</label><select id="s_m">'+[["ask","mAsk"],["carry","mCarry"],["fresh","mFresh"]].map(function(o){return'<option value="'+o[0]+'"'+(S.mode===o[0]?" selected":"")+">"+t(o[1])+"</option>"}).join("")+'</select><button class="btn" style="width:100%" data-a="close">OK</button></div></div>';
+ if(ty==="set")return'<div class="ov" data-a="close"><div class="sh"><b>'+t("set")+'</b><br><label>'+t("lang")+'</label><select id="s_l"><option value="ur"'+(S.lang==="ur"?" selected":"")+'>اردو</option><option value="en"'+(S.lang==="en"?" selected":"")+'>English</option></select><label>'+t("cur")+'</label><select id="s_c">'+Object.keys(SYM).map(function(c){return'<option'+(S.cur===c?" selected":"")+">"+c+"</option>"}).join("")+'</select><label>'+t("mode")+'</label><select id="s_m">'+[["ask","mAsk"],["carry","mCarry"],["fresh","mFresh"]].map(function(o){return'<option value="'+o[0]+'"'+(S.mode===o[0]?" selected":"")+">"+t(o[1])+"</option>"}).join("")+'</select><p class="sm">'+t("about")+'</p><button class="btn" style="width:100%" data-a="close">OK</button></div></div>';
  var e=S.edit?S.tx.concat(S.sv).filter(function(x){return x.id===S.edit})[0]:null;
  var titles={in:"tIn",out:"tOut",sav:"tSav",wd:"tWd"};
  var h='<div class="ov"><div class="sh"><b>'+t(titles[ty])+'</b><br><label>'+t("date")+'</label><input id="f_date" type="date" value="'+(e?e.date:today())+'"><label>'+t("amt")+'</label><input id="f_amt" type="number" inputmode="decimal" min="0" value="'+(e?e.amt:"")+'">';
@@ -173,11 +174,67 @@ document.addEventListener("click",function(e){
  else if(a==="addtodo"){var x=gv("ti");if(!x)return;S.todo.unshift({id:uid(),t:x,d:false})}
  else if(a==="deltodo")S.todo=S.todo.filter(function(x){return String(x.id)!==v});
  else if(a==="tog"){S.todo.forEach(function(x){if(String(x.id)===v)x.d=b.checked})}
+ else if(a==="go"){S.tab="org";S.sub=v;if(v==="groc")S.gsub="month"}
+ else if(a==="sub"){S.sub=v;S.et=null;S.er=null}
+ else if(a==="tv")S.tv=v;
+ else if(a==="gsub"){S.gsub=v;S.et=null}
+ else if(a==="gm")S.gm=shift(gk(),+v);
+ else if(a==="edt")S.et=v;
+ else if(a==="edsave"){var nv=gv("ei"),k2=b.dataset.k;S[k2].forEach(function(x){if(String(x.id)===v&&nv){if(k2==="todo")x.t=nv;else x.n=nv}});S.et=null}
+ else if(a==="addperm"){var gn=gv("gi");if(!gn)return;S.perm.push({id:uid(),n:gn,s:false})}
+ else if(a==="selperm"){S.perm.forEach(function(x){if(String(x.id)===v)x.s=b.checked});persist();return}
+ else if(a==="delperm")S.perm=S.perm.filter(function(x){return String(x.id)!==v});
+ else if(a==="tomonth"){var ck=cm(),ml=S.gl[ck]=S.gl[ck]||[];S.perm.forEach(function(x){if(x.s){if(!ml.some(function(y){return y.n.toLowerCase()===x.n.toLowerCase()}))ml.push({id:uid(),n:x.n,p:false});x.s=false}});S.gm=ck;S.gsub="month"}
+ else if(a==="addm"){var mn=gv("mi");if(!mn)return;var mk=gk();(S.gl[mk]=S.gl[mk]||[]).push({id:uid(),n:mn,p:false})}
+ else if(a==="buy"||a==="unbuy"){(S.gl[gk()]||[]).forEach(function(x){if(String(x.id)===v)x.p=a==="buy"})}
+ else if(a==="delm")S.gl[gk()]=(S.gl[gk()]||[]).filter(function(x){return String(x.id)!==v});
+ else if(a==="addrem"){var rt=gv("rt"),rd=gv("rd"),rh=gv("rh"),rr=gv("rr"),rn=parseInt(gv("rn"))||1;if(!rt||!rd||!rh)return;if(S.er){S.rem.forEach(function(x){if(String(x.id)===S.er){x.t=rt;x.w=rd;x.h=rh;x.r=rr;x.n=rn;x.nf=""}})}else S.rem.push({id:uid(),t:rt,w:rd,h:rh,r:rr,n:rn,d:false,nf:""});S.er=null}
+ else if(a==="editrem")S.er=v;
+ else if(a==="cancelrem")S.er=null;
+ else if(a==="remdone"){S.rem.forEach(function(x){if(String(x.id)===v){if(x.r==="none")x.d=true;else{x.w=nextD(x);x.nf=""}}})}
+ else if(a==="remundo"){S.rem.forEach(function(x){if(String(x.id)===v)x.d=false})}
+ else if(a==="delrem")S.rem=S.rem.filter(function(x){return String(x.id)!==v});
+ else if(a==="notif"){try{Notification.requestPermission()}catch(e){}return}
  persist();render()});
 document.addEventListener("change",function(e){var i=e.target.id;
  if(i==="s_l")S.lang=e.target.value;else if(i==="s_c")S.cur=e.target.value;else if(i==="s_m")S.mode=e.target.value;else return;
  persist();render()});
-document.addEventListener("input",function(e){if(e.target.id==="q"){S.q=e.target.value;$("tbl").innerHTML=vTable()}});
+document.addEventListener("input",function(e){if(e.target.id==="q"){S.q=e.target.value;$("tbl").innerHTML=vTable()}else if(e.target.id==="gq"){S.gq=e.target.value;$("plist").innerHTML=vPerm()}});
+Object.assign(L.ur,{org:"ہوم آرگنائزر",todoL:"کاموں کی فہرست",rem:"یاد دہانی",groc:"گروسری مینیجر",pendT:"باقی",doneT:"مکمل",perm:"مستقل فہرست",mon:"ماہانہ فہرست",selAdd:"منتخب آئٹم ماہانہ فہرست میں شامل کریں",addG:"گروسری آئٹم لکھیں…",addM:"اس مہینے کا آئٹم لکھیں…",buyT:"خریدنا باقی",bought:"خرید لیے",buy:"خرید لیا",undo:"واپس باقی میں",rTitle:"کیا یاد رکھنا ہے؟",rDate:"تاریخ",rTime:"وقت",rRep:"دہرائیں",r_none:"ایک بار",r_daily:"روزانہ",r_weekly:"ہفتہ وار",r_monthly:"ماہانہ",r_custom:"ہر N دن",rN:"N دن (صرف ہر N دن کے لیے)",notif:"نوٹیفکیشن آن کریں",notifNote:"نوٹیفکیشن تب آتا ہے جب ایپ کھلی ہو۔ بند ہو تو یاد دہانی ایپ کھولنے پر ہوم پر نظر آئے گی۔",upcoming:"آنے والی یاد دہانیاں",gprog:"اس مہینے کی خریداری",rpt:"ماہانہ رپورٹ (آخری 6 مہینے)",none:"کچھ نہیں",about:"Created by From Homemakers Diary"});
+Object.assign(L.en,{org:"Home Organizer",todoL:"To-Do List",rem:"Reminders",groc:"Grocery Manager",pendT:"Pending",doneT:"Completed",perm:"Permanent list",mon:"Monthly list",selAdd:"Add Selected Items to Monthly List",addG:"Add a grocery item…",addM:"Add an item for this month…",buyT:"To buy",bought:"Purchased",buy:"Mark as Purchased",undo:"Back to pending",rTitle:"What to remember?",rDate:"Date",rTime:"Time",rRep:"Repeat",r_none:"Once",r_daily:"Daily",r_weekly:"Weekly",r_monthly:"Monthly",r_custom:"Every N days",rN:"N days (only for Every N days)",notif:"Turn on notifications",notifNote:"Notifications appear only while the app is open. Otherwise reminders show on Home when you open the app.",upcoming:"Upcoming reminders",gprog:"This month’s shopping",rpt:"Monthly report (last 6 months)",none:"Nothing",about:"Created by From Homemakers Diary"});
+function p2(n){return(n<10?"0":"")+n}
+function fd(x){return x.getFullYear()+"-"+p2(x.getMonth()+1)+"-"+p2(x.getDate())}
+function pd(d){var a=d.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
+function nowS(){var d=new Date();return fd(d)+"T"+p2(d.getHours())+":"+p2(d.getMinutes())}
+function nextD(r){var x=pd(r.w);if(r.r==="daily")x.setDate(x.getDate()+1);else if(r.r==="weekly")x.setDate(x.getDate()+7);else if(r.r==="monthly"){var dd=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+1);x.setDate(Math.min(dd,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()))}else x.setDate(x.getDate()+(r.n||1));return fd(x)}
+function cm(){return ym(today())}
+function gk(){return S.gm||cm()}
+function cmp(a,b){return(a.w+a.h)<(b.w+b.h)?-1:1}
+function chips(a,cur,act){return'<div class="chips">'+a.map(function(x){return'<button class="chip'+(cur===x[0]?" on":"")+'" data-a="'+act+'" data-v="'+x[0]+'">'+t(x[1])+"</button>"}).join("")+"</div>"}
+function addRow(id,ph,act){return'<div style="display:flex;gap:8px"><input id="'+id+'" placeholder="'+ph+'"><button class="btn" style="flex:none;padding:9px 16px" data-a="'+act+'">'+t("add")+"</button></div>"}
+function vOrg(){return chips([["todo","todoL"],["rem","rem"],["groc","groc"]],S.sub,"sub")+(S.sub==="todo"?vTd():S.sub==="rem"?vRm():vGr())}
+function vTd(){var pe=S.tv==="pend",a=S.todo.filter(function(x){return pe?!x.d:x.d});
+ var l=a.map(function(x){var ed=S.et===String(x.id);return'<div class="item'+(x.d?" done":"")+'"><input type="checkbox" class="chk" data-a="tog" data-v="'+x.id+'"'+(x.d?" checked":"")+'>'+(ed?'<input id="ei" value="'+esc(x.t)+'"><button class="x" data-a="edsave" data-k="todo" data-v="'+x.id+'">✔</button>':'<span class="t">'+esc(x.t)+'</span><button class="x" data-a="edt" data-v="'+x.id+'">✏️</button><button class="x" data-a="deltodo" data-v="'+x.id+'">✕</button>')+"</div>"}).join("");
+ return'<div class="card">'+addRow("ti",t("addTodo"),"addtodo")+"</div>"+chips([["pend","pendT"],["done","doneT"]],S.tv,"tv")+'<div class="card">'+(l||'<div class="empty">'+t("empty")+"</div>")+"</div>"}
+function rItem(x){var due=!x.d&&(x.w+"T"+x.h)<=nowS();return'<div class="item'+(x.d?" done":"")+'"><span class="t">'+esc(x.t)+'<div class="sm'+(due?" out":"")+'">'+(due?"⏰ ":"")+x.w+" · "+x.h+" · "+t("r_"+x.r)+(x.r==="custom"?" ("+x.n+")":"")+"</div></span>"+(x.d?'<button class="x" data-a="remundo" data-v="'+x.id+'">↩</button>':'<button class="x" data-a="remdone" data-v="'+x.id+'">✔</button><button class="x" data-a="editrem" data-v="'+x.id+'">✏️</button>')+'<button class="x" data-a="delrem" data-v="'+x.id+'">✕</button></div>'}
+function vRm(){var e=S.er?S.rem.filter(function(x){return String(x.id)===S.er})[0]:null;
+ var ac=S.rem.filter(function(x){return!x.d}).sort(cmp),dn=S.rem.filter(function(x){return x.d});
+ return'<div class="card"><input id="rt" placeholder="'+t("rTitle")+'" value="'+esc(e?e.t:"")+'"><label>'+t("rDate")+'</label><input id="rd" type="date" value="'+(e?e.w:today())+'"><label>'+t("rTime")+'</label><input id="rh" type="time" value="'+(e?e.h:"09:00")+'"><label>'+t("rRep")+'</label><select id="rr">'+["none","daily","weekly","monthly","custom"].map(function(r){return'<option value="'+r+'"'+(e&&e.r===r?" selected":"")+">"+t("r_"+r)+"</option>"}).join("")+'</select><input id="rn" type="number" min="1" placeholder="'+t("rN")+'" value="'+(e&&e.r==="custom"?e.n:"")+'"><button class="btn" style="width:100%" data-a="addrem">'+t(e?"save":"add")+"</button>"+(e?'<button class="btn line" style="width:100%;margin-top:6px" data-a="cancelrem">'+t("cancel")+"</button>":"")+'<button class="btn alt" style="width:100%;margin-top:6px" data-a="notif">🔔 '+t("notif")+'</button><p class="sm">'+t("notifNote")+'</p></div><div class="card">'+(ac.map(rItem).join("")||'<div class="empty">'+t("empty")+"</div>")+"</div>"+(dn.length?'<div class="card"><b>'+t("doneT")+"</b>"+dn.map(rItem).join("")+"</div>":"")}
+function vPerm(){var q=S.gq.toLowerCase(),a=S.perm.filter(function(x){return!q||x.n.toLowerCase().indexOf(q)>-1}).sort(function(a,b){return a.n.localeCompare(b.n)});
+ return a.length?a.map(function(x){var ed=S.et===String(x.id);return'<div class="item"><input type="checkbox" class="chk" data-a="selperm" data-v="'+x.id+'"'+(x.s?" checked":"")+">"+(ed?'<input id="ei" value="'+esc(x.n)+'"><button class="x" data-a="edsave" data-k="perm" data-v="'+x.id+'">✔</button>':'<span class="t">'+esc(x.n)+'</span><button class="x" data-a="edt" data-v="'+x.id+'">✏️</button><button class="x" data-a="delperm" data-v="'+x.id+'">✕</button>')+"</div>"}).join(""):'<div class="empty">'+t("empty")+"</div>"}
+function vMon(){var k=gk(),a=S.gl[k]||[],pe=a.filter(function(x){return!x.p}),pu=a.filter(function(x){return x.p});
+ function row(x,b){return'<div class="item"><span class="t">'+esc(x.n)+'</span><button class="btn alt" style="flex:none;padding:4px 12px" data-a="'+b+'" data-v="'+x.id+'">'+t(b==="buy"?"buy":"undo")+'</button><button class="x" data-a="delm" data-v="'+x.id+'">✕</button></div>'}
+ var em='<div class="empty">'+t("empty")+"</div>";
+ return'<div class="mn"><button data-a="gm" data-v="-1">‹</button><b>'+mlabel(k)+'</b><button data-a="gm" data-v="1">›</button></div><div class="card hero"><b class="num">'+pu.length+" / "+a.length+'</b><div class="sm">'+t("gprog")+'</div></div><div class="card">'+addRow("mi",t("addM"),"addm")+'</div><div class="card"><b>'+t("buyT")+"</b>"+(pe.map(function(x){return row(x,"buy")}).join("")||em)+'</div><div class="card"><b>'+t("bought")+"</b>"+(pu.map(function(x){return row(x,"unbuy")}).join("")||em)+"</div>"}
+function vGr(){return chips([["perm","perm"],["month","mon"]],S.gsub,"gsub")+(S.gsub==="perm"?'<div class="card">'+addRow("gi",t("addG"),"addperm")+'<input id="gq" placeholder="'+t("search")+'" value="'+esc(S.gq)+'"></div><div class="card" id="plist">'+vPerm()+'</div><button class="btn" style="width:100%" data-a="tomonth">'+t("selAdd")+"</button>":vMon())}
+function vLive(){var pe=S.todo.filter(function(x){return!x.d}).length,n=nowS(),up=S.rem.filter(function(x){return!x.d}).sort(cmp).slice(0,3),g=S.gl[cm()]||[],gp=g.filter(function(x){return x.p}).length;
+ var rl=up.map(function(x){return'<div class="tot"><span>'+((x.w+"T"+x.h)<=n?"⏰ ":"")+esc(x.t)+'</span><span class="sm">'+x.w.slice(5)+" "+x.h+"</span></div>"}).join("")||'<div class="sm">'+t("none")+"</div>";
+ return'<div class="card" data-a="go" data-v="todo" style="cursor:pointer">✅ '+t("pend")+": <b>"+pe+'</b></div><div class="card" data-a="go" data-v="rem" style="cursor:pointer"><b>🔔 '+t("upcoming")+"</b>"+rl+'</div><div class="card" data-a="go" data-v="groc" style="cursor:pointer">🛒 '+t("gprog")+": <b>"+gp+" / "+g.length+"</b></div>"}
+function vRpt(){var rows="";for(var i=5;i>=0;i--){var m=shift(S.m,-i),r=sums(m);rows+='<tr><td class="num">'+m+'</td><td class="num in">'+fmt(r.rec)+'</td><td class="num out">'+fmt(r.sp)+'</td><td class="num">'+fmt(r.dep)+'</td><td class="num">'+fmt(closing(m))+"</td></tr>"}
+ return'<div class="card"><b>'+t("rpt")+'</b><div class="tw"><table><tr><th>'+t("date")+"</th><th>"+t("rec")+"</th><th>"+t("sp")+"</th><th>"+t("saved")+"</th><th>"+t("close")+"</th></tr>"+rows+"</table></div></div>"}
+function chk(){try{if(!window.Notification||Notification.permission!=="granted")return;var n=nowS();S.rem.forEach(function(x){var k=x.w+"T"+x.h;if(!x.d&&k<=n&&x.nf!==k){x.nf=k;new Notification(x.t);persist()}})}catch(e){}}
+setInterval(chk,30000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)render()});
 render();
 </script>
 </body>
