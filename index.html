@@ -109,7 +109,7 @@ function render(){
  var v=S.tab==="home"?vHome():S.tab==="diary"?vDiary():S.tab==="sav"?vSav():vTodo();
  $("app").innerHTML='<header><h1>🌷 '+t("app")+'</h1><button class="ic" data-a="open" data-v="set">⚙️</button></header><p class="tag">'+t("tag")+'</p>'+v+nav()+vSheet();
 }
-function nav(){var a=[["home","🏠"],["diary","📖"],["sav","🐷"],["todo","✅"]];
+function nav(){var a=[["home","🏠"],["diary","📖"],["sav","<svg width='26' height='26' viewBox='0 0 24 24' style='display:block;margin:0 auto'><circle cx='12' cy='4.6' r='3' fill='#ffe07a' stroke='#c58a1d' stroke-width='1'/><rect x='4' y='10' width='16' height='11' rx='2.5' fill='#f0b24b'/><rect x='3' y='8' width='18' height='4' rx='2' fill='#d9922a'/><rect x='8.5' y='9.2' width='7' height='1.6' rx='.8' fill='#6b430d'/></svg>"],["todo","✅"]];
  return'<div class="nav">'+a.map(function(x){return'<button class="'+(S.tab===x[0]?"on":"")+'" data-a="tab" data-v="'+x[0]+'"><span>'+x[1]+"</span>"+t(x[0])+"</button>"}).join("")+"</div>"}
 function mnav(){return'<div class="mn"><button data-a="mm" data-v="-1">‹</button><b>'+mlabel(S.m)+'</b><button data-a="mm" data-v="1">›</button></div>'}
 function banner(){if(eff(S.m)==="?"&&hasEarlier(S.m))return'<div class="ban">'+t("ask")+'<div class="btns" style="margin:8px 0 0"><button class="btn" data-a="carry" data-v="yes">'+t("carry")+'</button><button class="btn alt" data-a="carry" data-v="no">'+t("fresh")+"</button></div></div>";return""}
