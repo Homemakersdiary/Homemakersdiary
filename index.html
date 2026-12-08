@@ -67,7 +67,7 @@ label{font-size:13px;color:var(--mut)}
 <body>
 <div id="app"></div>
 <script>
-var BUILD="2026-12-08-1";
+var BUILD="2026-12-09-2";
 var L={
 ur:{app:"ہوم میکرز ڈائری",tag:"آپ کا گھر۔ آپ کا پیسہ۔ آپ کی زندگی۔",home:"ہوم",diary:"ڈائری",sav:"بچت",todo:"کام",welcome:"خوش آمدید 🌸",avail:"دستیاب رقم",rec:"موصول",sp:"خرچ",saved:"بچت جمع",wdr:"بچت نکالی",
 addIn:"+ رقم آئی",addOut:"+ خرچ",addSav:"+ بچت",date:"تاریخ",det:"تفصیل",src:"ذریعہ آمدنی (مثلاً سرجری)",cat:"کس چیز پر خرچ کیا؟ (مثلاً انڈے)",desc:"تفصیل",notes:"نوٹ (اختیاری)",amt:"رقم",link:"کس آمدنی میں سے؟ (اختیاری)",
@@ -258,11 +258,11 @@ function ulab(p,dir){return t((dir==="up"?"up":"dn")+(p.k==="bor"?"B":"L"))}
 function vUd(){var p=S.us?cur():null;if(!p){S.us=null;return vUl()}return vUp(p)}
 function vUl(){var ow=0,od=0;S.ud.forEach(function(p){var r=ust(p).r;if(p.k==="bor")ow+=r;else od+=r});
  var l=S.ud.map(function(p){var r=ust(p).r;return'<div class="item" data-a="uopen" data-v="'+p.id+'" style="cursor:pointer"><span class="t">'+esc(p.n)+'<div class="sm">'+t(p.k==="bor"?"kBor":"kLent")+'</div></span><b class="num '+(p.k==="bor"?"out":"in")+'">'+money(r)+"</b></div>"}).join("");
- return'<div class="grid" style="grid-template-columns:1fr 1fr"><div>'+t("uOwe")+'<b class="out">'+money(ow)+'</b></div><div>'+t("uOwed")+'<b class="in">'+money(od)+'</b></div></div><button class="btn" style="width:100%;margin-bottom:12px" data-a="addperson">+ '+t("addP")+'</button><div class="card">'+(l||'<div class="empty">'+t("empty")+"</div>")+'</div><p class="sm" style="text-align:center">'+t("uNote")+"</p>"}
+ return'<div class="grid" style="grid-template-columns:1fr 1fr"><div>'+t("uOwe")+'<b class="out">'+money(ow)+'</b></div><div>'+t("uOwed")+'<b class="in">'+money(od)+'</b></div></div><button class="btn" style="width:100%;margin-bottom:12px" data-a="addperson">+ '+t("addP")+'</button><div class="card">'+(l||'<div class="empty">'+t("empty")+"</div>")+'</div>'}
 function vUp(p){var T=ust(p),M=ust(p,uk()),bor=p.k==="bor";
  var h=p.tx.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:b.id-a.id}).map(function(x){return'<div class="item" data-a="utxedit" data-v="'+x.id+'" style="cursor:pointer"><span class="t">'+esc(x.desc||ulab(p,x.t))+'<div class="sm">'+x.date+" · "+ulab(p,x.t)+'</div></span><b class="num '+(x.t==="up"?"out":"in")+'">'+(x.t==="up"?"+":"−")+fmt(x.amt)+"</b></div>"}).join("");
  return'<div class="mn"><button data-a="uback">‹ '+t("back")+'</button><b>'+esc(p.n)+'</b><button data-a="pedit">✏️</button></div><div class="card hero"><span class="sm">'+t(bor?"remB":"remL")+'</span><span class="big '+(bor?"out":"in")+'">'+money(T.r)+'</span></div><div class="grid"><div>'+ulab(p,"up")+'<b>'+fmt(T.u)+'</b></div><div>'+ulab(p,"dn")+'<b>'+fmt(T.d)+'</b></div><div>'+t(bor?"remB":"remL")+'<b>'+fmt(T.r)+'</b></div></div><div class="btns"><button class="btn" data-a="utxopen" data-v="up">+ '+ulab(p,"up")+'</button><button class="btn alt" data-a="utxopen" data-v="dn">+ '+ulab(p,"dn")+'</button></div>'+
- '<div class="card"><div class="mn"><button data-a="umm" data-v="-1">‹</button><b>'+t("uMonth")+" · "+mlabel(uk())+'</b><button data-a="umm" data-v="1">›</button></div><div class="tot"><span>'+ulab(p,"up")+'</span><b class="num">'+fmt(M.u)+'</b></div><div class="tot"><span>'+ulab(p,"dn")+'</span><b class="num">'+fmt(M.d)+'</b></div></div><div class="card"><b>'+t("uHist")+"</b>"+(h||'<div class="empty">'+t("empty")+"</div>")+'</div><p class="sm" style="text-align:center">'+t("uNote")+"</p>"}
+ '<div class="card"><div class="mn"><button data-a="umm" data-v="-1">‹</button><b>'+t("uMonth")+" · "+mlabel(uk())+'</b><button data-a="umm" data-v="1">›</button></div><div class="tot"><span>'+ulab(p,"up")+'</span><b class="num">'+fmt(M.u)+'</b></div><div class="tot"><span>'+ulab(p,"dn")+'</span><b class="num">'+fmt(M.d)+'</b></div></div><div class="card"><b>'+t("uHist")+"</b>"+(h||'<div class="empty">'+t("empty")+"</div>")+'</div>'}
 function uDel(){return S.delAsk?'<div class="ban">'+t("pSure")+'<div class="btns" style="margin:8px 0 0"><button class="btn" data-a="udel2">'+t("yes")+'</button><button class="btn line" data-a="udel0">'+t("no")+"</button></div></div>":'<button class="btn line" style="width:100%" data-a="udel1">🗑 '+t("pDel")+"</button>"}
 function vUSheet(ty){var e,h;
  if(ty==="person"){e=S.edit?S.ud.filter(function(x){return String(x.id)===S.edit})[0]:null;
