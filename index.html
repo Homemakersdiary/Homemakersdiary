@@ -67,7 +67,7 @@ label{font-size:13px;color:var(--mut)}
 <body>
 <div id="app"></div>
 <script>
-var BUILD="2026-12-09-2";
+var BUILD="2026-12-09-4";
 var L={
 ur:{app:"ہوم میکرز ڈائری",tag:"آپ کا گھر۔ آپ کا پیسہ۔ آپ کی زندگی۔",home:"ہوم",diary:"ڈائری",sav:"بچت",todo:"کام",welcome:"خوش آمدید 🌸",avail:"دستیاب رقم",rec:"موصول",sp:"خرچ",saved:"بچت جمع",wdr:"بچت نکالی",
 addIn:"+ رقم آئی",addOut:"+ خرچ",addSav:"+ بچت",date:"تاریخ",det:"تفصیل",src:"ذریعہ آمدنی (مثلاً سرجری)",cat:"کس چیز پر خرچ کیا؟ (مثلاً انڈے)",desc:"تفصیل",notes:"نوٹ (اختیاری)",amt:"رقم",link:"کس آمدنی میں سے؟ (اختیاری)",
@@ -83,9 +83,9 @@ totSav:"Total accumulated savings",dep:"Add savings",wd:"Withdraw savings",addTo
 c_groc:"Groceries",c_bill:"Bills",c_school:"School",c_health:"Health",c_trans:"Transport",c_home:"Home",c_other:"Other",tIn:"Money received",tOut:"Expense",tSav:"Add savings",tWd:"Withdraw savings",soon:"Grocery lists, reminders and reports come in the next phase.",from:"from"}};
 var CATS=["groc","bill","school","health","trans","home","other"];
 var SYM={PKR:"Rs.",USD:"$",GBP:"£",EUR:"€",AED:"AED",SAR:"SAR",INR:"₹"};
-var S={lang:"en",cur:"PKR",mode:"ask",tab:"home",m:"",tx:[],sv:[],todo:[],ud:[],us:null,um:"",sdir:"up",rem:[],perm:[],gl:{},sub:"todo",gsub:"perm",tv:"pend",et:null,er:null,gq:"",gm:"",carry:{},sheet:null,edit:null,delAsk:false,q:""};
+var S={lang:"en",cur:"PKR",mode:"ask",tab:"home",m:"",tx:[],sv:[],todo:[],ud:[],lb:"",rs:null,rsd:"",us:null,um:"",sdir:"up",rem:[],perm:[],gl:{},sub:"todo",gsub:"perm",tv:"pend",et:null,er:null,gq:"",gm:"",carry:{},sheet:null,edit:null,delAsk:false,q:""};
 try{var D=JSON.parse(localStorage.getItem("hmd1")||"null");if(D){for(var k in D)S[k]=D[k]}}catch(e){}
-function persist(){try{localStorage.setItem("hmd1",JSON.stringify({lang:S.lang,cur:S.cur,mode:S.mode,tx:S.tx,sv:S.sv,todo:S.todo,ud:S.ud,rem:S.rem,perm:S.perm,gl:S.gl,carry:S.carry}))}catch(e){}}
+function persist(){try{localStorage.setItem("hmd1",JSON.stringify({lang:S.lang,cur:S.cur,mode:S.mode,tx:S.tx,sv:S.sv,todo:S.todo,ud:S.ud,lb:S.lb,rem:S.rem,perm:S.perm,gl:S.gl,carry:S.carry}))}catch(e){}}
 function $(i){return document.getElementById(i)}
 function t(k){return L[S.lang][k]||k}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -115,7 +115,7 @@ function render(){
 }
 function nav(){var a=[["home","🏠"],["diary","📖"],["sav","<svg width='26' height='26' viewBox='0 0 24 24' style='display:block;margin:0 auto'><circle cx='12' cy='4.6' r='3' fill='#ffe07a' stroke='#c58a1d' stroke-width='1'/><rect x='4' y='10' width='16' height='11' rx='2.5' fill='#f0b24b'/><rect x='3' y='8' width='18' height='4' rx='2' fill='#d9922a'/><rect x='8.5' y='9.2' width='7' height='1.6' rx='.8' fill='#6b430d'/></svg>"],["org","🗂️"],["ud","🤝"]];
  return'<div class="nav">'+a.map(function(x){return'<button class="'+(S.tab===x[0]?"on":"")+'" data-a="tab" data-v="'+x[0]+'"><span>'+x[1]+"</span>"+t(x[0])+"</button>"}).join("")+"</div>"}
-function mnav(){return'<div class="mn"><button data-a="mm" data-v="-1">‹</button><b>'+mlabel(S.m)+'</b><button data-a="mm" data-v="1">›</button></div>'}
+function mnav(){return'<div class="mn"><button data-a="mm" data-v="-1">‹</button><b>'+mlabel(S.m)+'</b><button data-a="mm" data-v="1">›</button></div><label>'+t("goM")+'</label><input id="mjump" type="month" value="'+S.m+'">'}
 function banner(){if(eff(S.m)==="?"&&hasEarlier(S.m))return'<div class="ban">'+t("ask")+'<div class="btns" style="margin:8px 0 0"><button class="btn" data-a="carry" data-v="yes">'+t("carry")+'</button><button class="btn alt" data-a="carry" data-v="no">'+t("fresh")+"</button></div></div>";return""}
 function vHome(){var r=sums(S.m),pend=S.todo.filter(function(x){return!x.d}).length;
  return mnav()+banner()+'<div class="card hero"><span class="sm">'+t("welcome")+" · "+t("avail")+'</span><span class="big '+(closing(S.m)<0?"out":"")+'">'+money(closing(S.m))+'</span></div>'+
@@ -139,8 +139,8 @@ function vSav(){var r=sums(S.m);
 function linkTxt(id){var x=S.tx.filter(function(y){return String(y.id)===String(id)})[0];return x?x.date+" "+fmt(x.amt):""}
 function vTodo(){var l=S.todo.map(function(x){return'<div class="item'+(x.d?" done":"")+'"><input type="checkbox" class="chk" data-a="tog" data-v="'+x.id+'"'+(x.d?" checked":"")+'><span class="t">'+esc(x.t)+'</span><button class="x" data-a="deltodo" data-v="'+x.id+'">✕</button></div>'}).join("");
  return'<div class="card"><input id="ti" placeholder="'+t("addTodo")+'"><button class="btn" style="width:100%" data-a="addtodo">'+t("add")+'</button></div><div class="card">'+(l||'<div class="empty">'+t("empty")+"</div>")+"</div>"}
-function vSheet(){var ty=S.sheet;if(!ty)return"";if(ty==="person"||ty==="utx")return vUSheet(ty);
- if(ty==="set")return'<div class="ov" data-a="close"><div class="sh"><b>'+t("set")+'</b><br><label>'+t("lang")+'</label><select id="s_l"><option value="ur"'+(S.lang==="ur"?" selected":"")+'>اردو</option><option value="en"'+(S.lang==="en"?" selected":"")+'>English</option></select><label>'+t("cur")+'</label><select id="s_c">'+Object.keys(SYM).map(function(c){return'<option'+(S.cur===c?" selected":"")+">"+c+"</option>"}).join("")+'</select><label>'+t("mode")+'</label><select id="s_m">'+[["ask","mAsk"],["carry","mCarry"],["fresh","mFresh"]].map(function(o){return'<option value="'+o[0]+'"'+(S.mode===o[0]?" selected":"")+">"+t(o[1])+"</option>"}).join("")+'</select><p class="sm">'+t("about")+'</p><button class="btn" style="width:100%" data-a="close">OK</button></div></div>';
+function vSheet(){var ty=S.sheet;if(!ty)return"";if(ty==="person"||ty==="utx")return vUSheet(ty);if(ty==="pdel")return vPDel();
+ if(ty==="set")return'<div class="ov" data-a="close"><div class="sh"><b>'+t("set")+'</b><br><label>'+t("lang")+'</label><select id="s_l"><option value="ur"'+(S.lang==="ur"?" selected":"")+'>اردو</option><option value="en"'+(S.lang==="en"?" selected":"")+'>English</option></select><label>'+t("cur")+'</label><select id="s_c">'+Object.keys(SYM).map(function(c){return'<option'+(S.cur===c?" selected":"")+">"+c+"</option>"}).join("")+'</select><label>'+t("mode")+'</label><select id="s_m">'+[["ask","mAsk"],["carry","mCarry"],["fresh","mFresh"]].map(function(o){return'<option value="'+o[0]+'"'+(S.mode===o[0]?" selected":"")+">"+t(o[1])+"</option>"}).join("")+'</select>'+vBk()+'<p class="sm">'+t("about")+'</p><button class="btn" style="width:100%" data-a="close">OK</button></div></div>';
  var e=S.edit?S.tx.concat(S.sv).filter(function(x){return x.id===S.edit})[0]:null;
  var titles={in:"tIn",out:"tOut",sav:"tSav",wd:"tWd"};
  var h='<div class="ov"><div class="sh"><b>'+t(titles[ty])+'</b><br><label>'+t("date")+'</label><input id="f_date" type="date" value="'+(e?e.date:today())+'"><label>'+t("amt")+'</label><input id="f_amt" type="number" inputmode="decimal" min="0" value="'+(e?e.amt:"")+'">';
@@ -186,7 +186,8 @@ document.addEventListener("click",function(e){
  else if(a==="edsave"){var nv=gv("ei"),k2=b.dataset.k;S[k2].forEach(function(x){if(String(x.id)===v&&nv){if(k2==="todo")x.t=nv;else x.n=nv}});S.et=null}
  else if(a==="addperm"){var gn=gv("gi");if(!gn)return;S.perm.push({id:uid(),n:gn,s:false})}
  else if(a==="selperm"){S.perm.forEach(function(x){if(String(x.id)===v)x.s=b.checked});persist();return}
- else if(a==="delperm")S.perm=S.perm.filter(function(x){return String(x.id)!==v});
+ else if(a==="delperm"){S.sheet="pdel";S.edit=v}
+ else if(a==="pdel2"){S.perm=S.perm.filter(function(x){return String(x.id)!==S.edit});closeSheet()}
  else if(a==="tomonth"){var ck=cm(),ml=S.gl[ck]=S.gl[ck]||[];S.perm.forEach(function(x){if(x.s){if(!ml.some(function(y){return y.n.toLowerCase()===x.n.toLowerCase()}))ml.push({id:uid(),n:x.n,p:false});x.s=false}});S.gm=ck;S.gsub="month"}
  else if(a==="addm"){var mn=gv("mi");if(!mn)return;var mk=gk();(S.gl[mk]=S.gl[mk]||[]).push({id:uid(),n:mn,p:false})}
  else if(a==="buy"||a==="unbuy"){(S.gl[gk()]||[]).forEach(function(x){if(String(x.id)===v)x.p=a==="buy"})}
@@ -198,6 +199,9 @@ document.addEventListener("click",function(e){
  else if(a==="remundo"){S.rem.forEach(function(x){if(String(x.id)===v)x.d=false})}
  else if(a==="delrem")S.rem=S.rem.filter(function(x){return String(x.id)!==v});
  else if(a==="notif"){try{Notification.requestPermission()}catch(e){}return}
+ else if(a==="bkdl"){doBk();return}
+ else if(a==="rsyes"){doRs();return}
+ else if(a==="rsno")S.rs=null;
  else if(a==="uopen")S.us=v;
  else if(a==="uback")S.us=null;
  else if(a==="umm")S.um=shift(uk(),+v);
@@ -211,7 +215,7 @@ document.addEventListener("click",function(e){
  else if(a==="udel2"){if(S.sheet==="person"){S.ud=S.ud.filter(function(x){return String(x.id)!==S.edit});S.us=null}else{var u1=cur();if(u1)u1.tx=u1.tx.filter(function(x){return String(x.id)!==S.edit})}closeSheet()}
  persist();render()});
 document.addEventListener("change",function(e){var i=e.target.id;
- if(i==="s_l")S.lang=e.target.value;else if(i==="s_c")S.cur=e.target.value;else if(i==="s_m")S.mode=e.target.value;else return;
+ if(i==="s_l")S.lang=e.target.value;else if(i==="s_c")S.cur=e.target.value;else if(i==="s_m")S.mode=e.target.value;else if(i==="mjump"){if(/^\d{4}-\d{2}$/.test(e.target.value))S.m=e.target.value}else if(i==="rf"){var f=e.target.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){try{var o=JSON.parse(fr.result);if(!okBk(o))throw 0;S.rs=o.data;S.rsd=(o.at||"").slice(0,10);render()}catch(x){render();var be=$("berr");if(be)be.textContent=t("bkBad")}};fr.readAsText(f);return}else return;
  persist();render()});
 document.addEventListener("input",function(e){if(e.target.id==="q"){S.q=e.target.value;$("tbl").innerHTML=vTable()}else if(e.target.id==="gq"){S.gq=e.target.value;$("plist").innerHTML=vPerm()}});
 Object.assign(L.ur,{org:"ہوم آرگنائزر",todoL:"کاموں کی فہرست",rem:"یاد دہانی",groc:"گروسری مینیجر",pendT:"باقی",doneT:"مکمل",perm:"مستقل فہرست",mon:"ماہانہ فہرست",selAdd:"منتخب آئٹم ماہانہ فہرست میں شامل کریں",addG:"گروسری آئٹم لکھیں…",addM:"اس مہینے کا آئٹم لکھیں…",buyT:"خریدنا باقی",bought:"خرید لیے",buy:"خرید لیا",undo:"واپس باقی میں",rTitle:"کیا یاد رکھنا ہے؟",rDate:"تاریخ",rTime:"وقت",rRep:"دہرائیں",r_none:"ایک بار",r_daily:"روزانہ",r_weekly:"ہفتہ وار",r_monthly:"ماہانہ",r_custom:"ہر N دن",rN:"N دن (صرف ہر N دن کے لیے)",notif:"نوٹیفکیشن آن کریں",notifNote:"نوٹیفکیشن تب آتا ہے جب ایپ کھلی ہو۔ بند ہو تو یاد دہانی ایپ کھولنے پر ہوم پر نظر آئے گی۔",upcoming:"آنے والی یاد دہانیاں",gprog:"اس مہینے کی خریداری",rpt:"ماہانہ رپورٹ (آخری 6 مہینے)",none:"کچھ نہیں",about:"Created by From Homemakers Diary"});
@@ -282,6 +286,16 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
  navigator.serviceWorker.addEventListener("controllerchange",function(){if(had)showUpd();had=true});
  function chkUpd(){reg.update().catch(function(){});fetch("index.html",{cache:"no-store"}).then(function(r){return r.text()}).then(function(x){var m=x.match(/var BUILD="([^"]+)"/);if(m&&m[1]!==BUILD)showUpd()}).catch(function(){})}
  setInterval(chkUpd,3600000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chkUpd()});chkUpd()}).catch(function(){})})}
+Object.assign(L.ur,{goM:"مہینہ / سال چنیں",bk:"بیک اپ اور بحالی",bkDl:"بیک اپ فائل ڈاؤن لوڈ کریں",lastBk:"آخری بیک اپ",noBk:"ابھی کوئی بیک اپ نہیں",bkRs:"بیک اپ فائل سے واپس لائیں",rsAsk:"اس فون کا سارا ڈیٹا اس بیک اپ سے بدل دیں؟",bkBad:"یہ درست بیک اپ فائل نہیں ہے"});
+Object.assign(L.en,{goM:"Jump to month / year",bk:"Backup & Restore",bkDl:"Download backup file",lastBk:"Last backup",noBk:"No backup yet",bkRs:"Restore from a backup file",rsAsk:"Replace all data on this phone with this backup?",bkBad:"This is not a valid backup file"});
+Object.assign(L.ur,{delQ:"کیا یہ آئٹم حذف کریں؟"});Object.assign(L.en,{delQ:"Delete this item?"});
+function vPDel(){var x=S.perm.filter(function(y){return String(y.id)===S.edit})[0];if(!x)return"";return'<div class="ov"><div class="sh"><b>'+t("delQ")+'</b><p style="font-size:18px;margin:8px 0 14px">'+esc(x.n)+'</p><div class="btns"><button class="btn" data-a="pdel2">'+t("yes")+'</button><button class="btn line" data-a="close">'+t("no")+"</button></div></div></div>"}
+var BK=["lang","cur","mode","tx","sv","todo","ud","rem","perm","gl","carry"],BKD={tx:[],sv:[],todo:[],ud:[],rem:[],perm:[],gl:{},carry:{}};
+function dataObj(){var o={};BK.forEach(function(k){o[k]=S[k]});return o}
+function okBk(o){var d=o&&o.data;if(!o||o.app!=="homemakers-diary"||!d||!Array.isArray(d.tx))return false;return["sv","todo","ud","rem","perm"].every(function(k){return d[k]===undefined||Array.isArray(d[k])})&&["gl","carry"].every(function(k){return d[k]===undefined||(typeof d[k]==="object"&&!Array.isArray(d[k]))})}
+function doBk(){try{var d=today(),b=new Blob([JSON.stringify({app:"homemakers-diary",v:1,at:new Date().toISOString(),data:dataObj()})],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="homemakers-diary-backup-"+d+".json";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);S.lb=d;persist();render()}catch(e){}}
+function doRs(){var d=S.rs;if(!d)return;try{localStorage.setItem("hmd1_prev",JSON.stringify(dataObj()))}catch(e){}BK.forEach(function(k){S[k]=d[k]!==undefined?d[k]:(BKD[k]!==undefined?BKD[k]:S[k])});S.rs=null;S.us=null;S.sheet=null;persist();render()}
+function vBk(){return'<label>'+t("bk")+'</label><button class="btn" style="width:100%" data-a="bkdl">⬇ '+t("bkDl")+'</button><p class="sm">'+(S.lb?t("lastBk")+": "+S.lb:t("noBk"))+'</p><label>'+t("bkRs")+'</label><input id="rf" type="file" accept=".json,application/json"><div class="err" id="berr"></div>'+(S.rs?'<div class="ban">'+t("rsAsk")+" ("+esc(S.rsd||"")+')<div class="btns" style="margin:8px 0 0"><button class="btn" data-a="rsyes">'+t("yes")+'</button><button class="btn line" data-a="rsno">'+t("no")+"</button></div></div>":"")}
 render();
 </script>
 </body>
