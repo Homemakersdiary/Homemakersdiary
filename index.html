@@ -37,7 +37,7 @@ h1{font-size:19px;margin:0;color:var(--pri)}
 .btns{display:flex;gap:8px;margin-bottom:12px}
 .btn{flex:1;background:var(--pri);color:var(--prit);border:0;border-radius:14px;padding:9px 6px;cursor:pointer;font-size:14px}
 .btn.alt{background:var(--lv);color:var(--tx)}
-.btn.line{background:none;border:1px solid var(--bd)}
+.btn.line{background:none;border:1px solid var(--bd);color:var(--tx)}
 .ban{background:var(--bg2);border-radius:14px;padding:12px;margin-bottom:12px;font-size:14px}
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -67,16 +67,16 @@ label{font-size:13px;color:var(--mut)}
 <body>
 <div id="app"></div>
 <script>
-var BUILD="2026-12-09-6";
+var BUILD="2026-12-09-7";
 var L={
 ur:{app:"ہوم میکرز ڈائری",tag:"آپ کا گھر۔ آپ کا پیسہ۔ آپ کی زندگی۔",home:"ہوم",diary:"ڈائری",sav:"بچت",todo:"کام",welcome:"خوش آمدید 🌸",avail:"دستیاب رقم",rec:"موصول",sp:"خرچ",saved:"بچت جمع",wdr:"بچت نکالی",
-addIn:"+ رقم آئی",addOut:"+ خرچ",addSav:"+ بچت",date:"تاریخ",det:"تفصیل",src:"ذریعہ آمدنی (مثلاً سرجری)",cat:"کس چیز پر خرچ کیا؟ (مثلاً انڈے)",desc:"تفصیل",notes:"نوٹ (اختیاری)",amt:"رقم",link:"کس آمدنی میں سے؟ (اختیاری)",
+addIn:"+ رقم آئی",addOut:"+ خرچ",addSav:"+ بچت",date:"تاریخ",det:"تفصیل",src:"ذریعہ آمدنی",cat:"کس چیز پر خرچ کیا؟ (مثلاً انڈے)",desc:"تفصیل",notes:"نوٹ (اختیاری)",amt:"رقم",link:"کس آمدنی میں سے؟ (اختیاری)",
 save:"محفوظ کریں",cancel:"منسوخ",del:"حذف کریں",sure:"کیا واقعی حذف کریں؟",yes:"ہاں",no:"نہیں",open:"شروع کی رقم",close:"اختتامی رقم",tRec:"کل موصول",tSp:"کل خرچ",search:"تلاش…",empty:"ابھی کچھ نہیں۔",
 set:"سیٹنگز",lang:"زبان",cur:"کرنسی",mode:"نئے مہینے میں بچی ہوئی رقم",mAsk:"ہر بار مجھ سے پوچھیں",mCarry:"ہمیشہ آگے لے جائیں",mFresh:"ہمیشہ صفر سے شروع",ask:"پچھلے مہینے کی بچی ہوئی رقم کا کیا کرنا ہے؟",carry:"آگے لے جائیں",fresh:"صفر سے شروع کریں",
 totSav:"کل جمع شدہ بچت",dep:"بچت جمع کریں",wd:"بچت نکالیں",addTodo:"نیا کام لکھیں…",add:"شامل کریں",noMore:"رقم بچت سے زیادہ ہے",bad:"تاریخ اور درست رقم لکھیں",pend:"باقی کام",
 c_groc:"راشن",c_bill:"بل",c_school:"اسکول",c_health:"صحت",c_trans:"سفر",c_home:"گھر",c_other:"دیگر",tIn:"رقم موصول",tOut:"خرچ",tSav:"بچت جمع",tWd:"بچت نکلوانا",soon:"گروسری، یاد دہانی اور رپورٹس اگلے مرحلے میں آئیں گی۔",from:"سے"},
 en:{app:"Homemakers Diary",tag:"Your Home. Your Money. Your Life.",home:"Home",diary:"Diary",sav:"Savings",todo:"To-do",welcome:"Welcome 🌸",avail:"Available balance",rec:"Received",sp:"Spent",saved:"Saved",wdr:"Withdrawn",
-addIn:"+ Money in",addOut:"+ Expense",addSav:"+ Save",date:"Date",det:"Details",src:"Source of income (e.g. surgery)",cat:"What did you spend on? (e.g. eggs)",desc:"Description",notes:"Notes (optional)",amt:"Amount",link:"From which income? (optional)",
+addIn:"+ Money in",addOut:"+ Expense",addSav:"+ Save",date:"Date",det:"Details",src:"Source of income",cat:"What did you spend on? (e.g. eggs)",desc:"Description",notes:"Notes (optional)",amt:"Amount",link:"From which income? (optional)",
 save:"Save",cancel:"Cancel",del:"Delete",sure:"Delete this for sure?",yes:"Yes",no:"No",open:"Starting balance",close:"Closing balance",tRec:"Total received",tSp:"Total spent",search:"Search…",empty:"Nothing yet.",
 set:"Settings",lang:"Language",cur:"Currency",mode:"Leftover money in a new month",mAsk:"Ask me each time",mCarry:"Always carry forward",mFresh:"Always start at zero",ask:"What would you like to do with your previous month’s remaining balance?",carry:"Carry forward",fresh:"Start fresh",
 totSav:"Total accumulated savings",dep:"Add savings",wd:"Withdraw savings",addTodo:"Write a new task…",add:"Add",noMore:"Amount is more than your savings",bad:"Enter a date and a valid amount",pend:"Pending tasks",
