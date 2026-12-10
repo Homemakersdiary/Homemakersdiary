@@ -67,7 +67,7 @@ label{font-size:13px;color:var(--mut)}
 <body>
 <div id="app"></div>
 <script>
-var BUILD="2026-12-09-5";
+var BUILD="2026-12-09-6";
 var L={
 ur:{app:"ہوم میکرز ڈائری",tag:"آپ کا گھر۔ آپ کا پیسہ۔ آپ کی زندگی۔",home:"ہوم",diary:"ڈائری",sav:"بچت",todo:"کام",welcome:"خوش آمدید 🌸",avail:"دستیاب رقم",rec:"موصول",sp:"خرچ",saved:"بچت جمع",wdr:"بچت نکالی",
 addIn:"+ رقم آئی",addOut:"+ خرچ",addSav:"+ بچت",date:"تاریخ",det:"تفصیل",src:"ذریعہ آمدنی (مثلاً سرجری)",cat:"کس چیز پر خرچ کیا؟ (مثلاً انڈے)",desc:"تفصیل",notes:"نوٹ (اختیاری)",amt:"رقم",link:"کس آمدنی میں سے؟ (اختیاری)",
@@ -121,7 +121,6 @@ function vHome(){var r=sums(S.m),pend=S.todo.filter(function(x){return!x.d}).len
  return mnav()+banner()+'<div class="card hero"><span class="sm">'+t("welcome")+" · "+t("avail")+'</span><span class="big '+(closing(S.m)<0?"out":"")+'">'+money(closing(S.m))+'</span></div>'+
  '<div class="grid"><div>'+t("rec")+'<b class="in">'+fmt(r.rec)+'</b></div><div>'+t("sp")+'<b class="out">'+fmt(r.sp)+'</b></div><div>'+t("saved")+'<b>'+fmt(r.dep)+'</b></div></div>'+
  '<div class="btns"><button class="btn" data-a="open" data-v="in">'+t("addIn")+'</button><button class="btn alt" data-a="open" data-v="out">'+t("addOut")+'</button><button class="btn alt" data-a="open" data-v="sav">'+t("addSav")+'</button></div>'+
- '<div class="card"><div class="tot"><span>'+t("open")+'</span><b class="num">'+money(opening(S.m))+'</b></div><div class="tot"><span>'+t("wdr")+'</span><b class="num">'+fmt(r.wd)+'</b></div><div class="tot"><span>'+t("close")+'</span><b class="num">'+money(closing(S.m))+'</b></div></div>'+
  vLive()}
 function vTable(){var q=S.q.toLowerCase();
  var a=S.tx.filter(function(x){return ym(x.date)===S.m&&(!q||(cname(x)+" "+x.desc).toLowerCase().indexOf(q)>-1)}).sort(function(x,y){return x.date<y.date?-1:x.date>y.date?1:x.id-y.id});
