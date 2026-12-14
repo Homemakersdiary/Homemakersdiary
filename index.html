@@ -67,7 +67,7 @@ label{font-size:13px;color:var(--mut)}
 <body>
 <div id="app"></div>
 <script>
-var BUILD="2026-12-09-7";
+var BUILD="2026-12-09-8";
 var L={
 ur:{app:"ہوم میکرز ڈائری",tag:"آپ کا گھر۔ آپ کا پیسہ۔ آپ کی زندگی۔",home:"ہوم",diary:"ڈائری",sav:"بچت",todo:"کام",welcome:"خوش آمدید 🌸",avail:"دستیاب رقم",rec:"موصول",sp:"خرچ",saved:"بچت جمع",wdr:"بچت نکالی",
 addIn:"+ رقم آئی",addOut:"+ خرچ",addSav:"+ بچت",date:"تاریخ",det:"تفصیل",src:"ذریعہ آمدنی",cat:"کس چیز پر خرچ کیا؟ (مثلاً انڈے)",desc:"تفصیل",notes:"نوٹ (اختیاری)",amt:"رقم",link:"کس آمدنی میں سے؟ (اختیاری)",
@@ -138,7 +138,7 @@ function vSav(){var r=sums(S.m);
 function linkTxt(id){var x=S.tx.filter(function(y){return String(y.id)===String(id)})[0];return x?x.date+" "+fmt(x.amt):""}
 function vTodo(){var l=S.todo.map(function(x){return'<div class="item'+(x.d?" done":"")+'"><input type="checkbox" class="chk" data-a="tog" data-v="'+x.id+'"'+(x.d?" checked":"")+'><span class="t">'+esc(x.t)+'</span><button class="x" data-a="deltodo" data-v="'+x.id+'">✕</button></div>'}).join("");
  return'<div class="card"><input id="ti" placeholder="'+t("addTodo")+'"><button class="btn" style="width:100%" data-a="addtodo">'+t("add")+'</button></div><div class="card">'+(l||'<div class="empty">'+t("empty")+"</div>")+"</div>"}
-function vSheet(){var ty=S.sheet;if(!ty)return"";if(ty==="person"||ty==="utx")return vUSheet(ty);if(ty==="pdel")return vPDel();
+function vSheet(){var ty=S.sheet;if(!ty)return"";if(ty==="person"||ty==="utx")return vUSheet(ty);if(ty==="pdel")return vPDel();if(ty==="pdelall")return vPDelAll();
  if(ty==="set")return'<div class="ov" data-a="close"><div class="sh"><b>'+t("set")+'</b><br><label>'+t("lang")+'</label><select id="s_l"><option value="ur"'+(S.lang==="ur"?" selected":"")+'>اردو</option><option value="en"'+(S.lang==="en"?" selected":"")+'>English</option></select><label>'+t("cur")+'</label><select id="s_c">'+Object.keys(SYM).map(function(c){return'<option'+(S.cur===c?" selected":"")+">"+c+"</option>"}).join("")+'</select><label>'+t("mode")+'</label><select id="s_m">'+[["ask","mAsk"],["carry","mCarry"],["fresh","mFresh"]].map(function(o){return'<option value="'+o[0]+'"'+(S.mode===o[0]?" selected":"")+">"+t(o[1])+"</option>"}).join("")+'</select>'+vBk()+'<p class="sm">'+t("about")+'</p><button class="btn" style="width:100%" data-a="close">OK</button></div></div>';
  var e=S.edit?S.tx.concat(S.sv).filter(function(x){return x.id===S.edit})[0]:null;
  var titles={in:"tIn",out:"tOut",sav:"tSav",wd:"tWd"};
@@ -186,6 +186,8 @@ document.addEventListener("click",function(e){
  else if(a==="addperm"){var gn=gv("gi");if(!gn)return;S.perm.push({id:uid(),n:gn,s:false})}
  else if(a==="selperm"){S.perm.forEach(function(x){if(String(x.id)===v)x.s=b.checked});persist();return}
  else if(a==="delperm"){S.sheet="pdel";S.edit=v}
+ else if(a==="delbought"){S.sheet="pdelall";S.edit=null}
+ else if(a==="pdelall2"){S.gl[gk()]=(S.gl[gk()]||[]).filter(function(x){return!x.p});closeSheet()}
  else if(a==="pdel2"){S.perm=S.perm.filter(function(x){return String(x.id)!==S.edit});closeSheet()}
  else if(a==="tomonth"){var ck=cm(),ml=S.gl[ck]=S.gl[ck]||[];S.perm.forEach(function(x){if(x.s){if(!ml.some(function(y){return y.n.toLowerCase()===x.n.toLowerCase()}))ml.push({id:uid(),n:x.n,p:false});x.s=false}});S.gm=ck;S.gsub="month"}
  else if(a==="addm"){var mn=gv("mi");if(!mn)return;var mk=gk();(S.gl[mk]=S.gl[mk]||[]).push({id:uid(),n:mn,p:false})}
@@ -242,7 +244,7 @@ function vPerm(){var q=S.gq.toLowerCase(),all=S.perm.slice().sort(function(a,b){
 function vMon(){var k=gk(),a=S.gl[k]||[],pe=a.filter(function(x){return!x.p}),pu=a.filter(function(x){return x.p});
  function row(x,b){return'<div class="item"><span class="t">'+esc(x.n)+'</span><button class="btn alt" style="flex:none;padding:4px 12px" data-a="'+b+'" data-v="'+x.id+'">'+t(b==="buy"?"buy":"undo")+'</button><button class="x" data-a="delm" data-v="'+x.id+'">✕</button></div>'}
  var em='<div class="empty">'+t("empty")+"</div>";
- return'<div class="mn"><button data-a="gm" data-v="-1">‹</button><b>'+mlabel(k)+'</b><button data-a="gm" data-v="1">›</button></div><div class="card hero"><b class="num">'+pu.length+" / "+a.length+'</b><div class="sm">'+t("gprog")+'</div></div><div class="card">'+addRow("mi",t("addM"),"addm")+'</div><div class="card"><b>'+t("buyT")+"</b>"+(pe.map(function(x){return row(x,"buy")}).join("")||em)+'</div><div class="card"><b>'+t("bought")+"</b>"+(pu.map(function(x){return row(x,"unbuy")}).join("")||em)+"</div>"}
+ return'<div class="mn"><button data-a="gm" data-v="-1">‹</button><b>'+mlabel(k)+'</b><button data-a="gm" data-v="1">›</button></div><div class="card hero"><b class="num">'+pu.length+" / "+a.length+'</b><div class="sm">'+t("gprog")+'</div></div><div class="card">'+addRow("mi",t("addM"),"addm")+'</div><div class="card"><b>'+t("buyT")+"</b>"+(pe.map(function(x){return row(x,"buy")}).join("")||em)+'</div><div class="card"><b>'+t("bought")+"</b>"+(pu.map(function(x){return row(x,"unbuy")}).join("")||em)+(pu.length?'<button class="btn line" style="width:100%;margin-top:8px" data-a="delbought">🗑 '+t("delAllB")+"</button>":"")+"</div>"}
 function vGr(){return chips([["perm","perm"],["month","mon"]],S.gsub,"gsub")+(S.gsub==="perm"?'<div class="card">'+addRow("gi",t("addG"),"addperm")+'<input id="gq" placeholder="'+t("search")+'" value="'+esc(S.gq)+'"></div><div class="card" id="plist">'+vPerm()+'</div><button class="btn" style="width:100%" data-a="tomonth">'+t("selAdd")+"</button>":vMon())}
 function vLive(){var pe=S.todo.filter(function(x){return!x.d}).length,n=nowS(),up=S.rem.filter(function(x){return!x.d}).sort(cmp).slice(0,3),g=S.gl[cm()]||[],gp=g.filter(function(x){return x.p}).length;
  var rl=up.map(function(x){return'<div class="tot"><span>'+((x.w+"T"+x.h)<=n?"⏰ ":"")+esc(x.t)+'</span><span class="sm">'+x.w.slice(5)+" "+x.h+"</span></div>"}).join("")||'<div class="sm">'+t("none")+"</div>";
@@ -288,6 +290,8 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 Object.assign(L.ur,{goM:"مہینہ / سال چنیں",bk:"بیک اپ اور بحالی",bkDl:"بیک اپ فائل ڈاؤن لوڈ کریں",lastBk:"آخری بیک اپ",noBk:"ابھی کوئی بیک اپ نہیں",bkRs:"بیک اپ فائل سے واپس لائیں",rsAsk:"اس فون کا سارا ڈیٹا اس بیک اپ سے بدل دیں؟",bkBad:"یہ درست بیک اپ فائل نہیں ہے"});
 Object.assign(L.en,{goM:"Jump to month / year",bk:"Backup & Restore",bkDl:"Download backup file",lastBk:"Last backup",noBk:"No backup yet",bkRs:"Restore from a backup file",rsAsk:"Replace all data on this phone with this backup?",bkBad:"This is not a valid backup file"});
 Object.assign(L.ur,{delQ:"کیا یہ آئٹم حذف کریں؟",totI:"کل آئٹم",found:"ملے"});Object.assign(L.en,{delQ:"Delete this item?",totI:"Total items",found:"found"});
+Object.assign(L.ur,{delAllB:"خریدے ہوئے سب حذف کریں",delAllQ:"کیا خرید لیے ہوئے سارے آئٹم حذف کریں؟",delAllN:"صرف اس مہینے کے خرید لیے ہوئے آئٹم ہٹیں گے۔ باقی آئٹم اور مستقل فہرست محفوظ رہیں گے۔"});Object.assign(L.en,{delAllB:"Delete all purchased",delAllQ:"Delete all purchased items?",delAllN:"Only this month’s purchased items are removed. Items still to buy and the permanent list stay."});
+function vPDelAll(){var n=(S.gl[gk()]||[]).filter(function(x){return x.p}).length;return'<div class="ov"><div class="sh"><b>'+t("delAllQ")+'</b><p style="font-size:18px;margin:8px 0 4px">'+n+'</p><p class="sm">'+t("delAllN")+'</p><div class="btns"><button class="btn" data-a="pdelall2">'+t("yes")+'</button><button class="btn line" data-a="close">'+t("no")+"</button></div></div></div>"}
 function vPDel(){var x=S.perm.filter(function(y){return String(y.id)===S.edit})[0];if(!x)return"";return'<div class="ov"><div class="sh"><b>'+t("delQ")+'</b><p style="font-size:18px;margin:8px 0 14px">'+esc(x.n)+'</p><div class="btns"><button class="btn" data-a="pdel2">'+t("yes")+'</button><button class="btn line" data-a="close">'+t("no")+"</button></div></div></div>"}
 var BK=["lang","cur","mode","tx","sv","todo","ud","rem","perm","gl","carry"],BKD={tx:[],sv:[],todo:[],ud:[],rem:[],perm:[],gl:{},carry:{}};
 function dataObj(){var o={};BK.forEach(function(k){o[k]=S[k]});return o}
